@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-gray-100 p-6">
+
+  <div class="max-w-xl mx-auto bg-white p-6 shadow rounded">
+    <h1 class="text-2xl font-bold mb-4">Shorten URL</h1>
+
+    <form id="shortenForm" class="space-y-4">
+      <input name="url" placeholder="Enter long URL..." class="w-full p-2 border rounded" required />
+      <input name="title" placeholder="Optional title" class="w-full p-2 border rounded" />
+      <button class="bg-blue-600 text-white px-4 py-2 rounded">Shorten</button>
+    </form>
+
+    <div id="result" class="mt-4 text-lg font-semibold"></div>
+
+    <a href="/dashboard" class="text-blue-600 mt-4 block">Go to dashboard →</a>
+  </div>
+
+<script>
+document.getElementById("shortenForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.target);
+  const url = formData.get("url");
+  const title = formData.get("title");
+
+  const res = await fetch("/shorten", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ url, title })
+  });
+
+  const data = await res.json();
+
+  if (data.success) {
+    document.getElementById("result").innerHTML =
+      `<a href="${data.shortUrl}" class="text-blue-600">${data.shortUrl}</a>`;
+  }
+});
+</script>
+
+</body>
+</html>
